@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rialo — The Real-World Blockchain</title>
+<meta name="description" content="Rialo is the first real-world blockchain with native automation, confidential compute, and live data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#010101;color:#e8e3d5;font-family:'Inter',system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+::selection{background:#a9ddd3;color:#010101}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#010101}
+::-webkit-scrollbar-thumb{background:rgba(169,221,211,.25);border-radius:2px}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+a{color:inherit;text-decoration:none}
+
+/* ─── NAVBAR ─── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(1,1,1,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(169,221,211,.08)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-brand{display:flex;align-items:center;gap:8px}
+.nav-brand svg{width:22px;height:22px}
+.nav-brand span{font-size:14px;font-weight:300;letter-spacing:.12em;color:#e8e3d5}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:12px;letter-spacing:.06em;opacity:.55;transition:opacity .15s;color:#e8e3d5;text-transform:uppercase}
+.nav-links a:hover{opacity:1}
+.nav-cta{border:1px solid #a9ddd3;color:#a9ddd3;background:transparent;font-size:11px;letter-spacing:.08em;padding:8px 16px;cursor:pointer;font-family:inherit;text-transform:uppercase;transition:background .15s}
+.nav-cta:hover{background:rgba(169,221,211,.08)}
+.mobile-toggle{display:none;background:none;border:none;color:#a9ddd3;cursor:pointer}
+
+/* ─── HERO ─── */
+.hero{padding:140px 0 80px;overflow:hidden}
+.hero .container{display:flex;align-items:center;gap:40px}
+.hero-text{flex:1;min-width:0}
+.hero-badge{display:inline-block;border:1px solid rgba(169,221,211,.3);color:#a9ddd3;font-size:10px;letter-spacing:.12em;padding:3px 10px;border-radius:2px;margin-bottom:24px;text-transform:uppercase}
+.hero h1{font-size:68px;font-weight:200;line-height:1.05;letter-spacing:-.02em;color:#e8e3d5;margin-bottom:20px}
+.hero h1 .accent{color:#a9ddd3}
+.hero-sub{font-size:14px;opacity:.55;line-height:1.7;max-width:420px;margin-bottom:20px}
+.hero-tagline{color:#a9ddd3;font-size:13px;margin-bottom:32px}
+.hero-buttons{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.btn-primary{background:#a9ddd3;color:#010101;font-size:12px;letter-spacing:.08em;padding:12px 24px;border:none;cursor:pointer;font-family:inherit;text-transform:uppercase;transition:opacity .15s}
+.btn-primary:hover{opacity:.9}
+.btn-secondary{border:1px solid #a9ddd3;color:#a9ddd3;background:transparent;font-size:12px;letter-spacing:.08em;padding:12px 24px;cursor:pointer;font-family:inherit;text-transform:uppercase;transition:background .15s}
+.btn-secondary:hover{background:rgba(169,221,211,.08)}
+.hero-powered{display:flex;align-items:center;gap:6px;font-size:12px;opacity:.4}
+.hero-powered svg{width:16px;height:16px}
+.hero-globe{flex:0 0 400px;display:flex;align-items:center;justify-content:center}
+.hero-globe svg{width:100%;height:auto;max-width:400px;opacity:.5}
+@keyframes globeRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* ─── LIVE TICKER ─── */
+.ticker-section{background:#050505;border-top:1px solid rgba(169,221,211,.06);border-bottom:1px solid rgba(169,221,211,.06);padding:32px 0 40px}
+.ticker-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.ticker-title{font-size:11px;letter-spacing:.1em;color:#a9ddd3;text-transform:uppercase}
+.ticker-status{display:flex;align-items:center;gap:6px;font-size:11px;opacity:.5}
+.ticker-dot{width:6px;height:6px;border-radius:50%;background:#a9ddd3;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.ticker-source{font-size:11px;opacity:.3}
+.ticker-scroll-wrap{overflow:hidden;background:#030303;padding:8px 0;margin-bottom:24px;position:relative}
+.ticker-scroll{display:flex;gap:32px;animation:tickerScroll 30s linear infinite;white-space:nowrap;width:max-content}
+.ticker-scroll:hover{animation-play-state:paused}
+.ticker-scroll-item{font-size:12px;display:flex;gap:8px;align-items:center}
+.ticker-scroll-item .pair{opacity:.6}
+.ticker-scroll-item .price{color:#e8e3d5}
+.ticker-scroll-item .pos{color:#a9ddd3}
+.ticker-scroll-item .neg{opacity:.5}
+@keyframes tickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.ticker-card{background:#0d0d0d;border:1px solid rgba(169,221,211,.08);border-radius:6px;padding:16px}
+.ticker-card-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ticker-coin-circle{width:28px;height:28px;border-radius:50%;background:rgba(169,221,211,.06);border:1px solid rgba(169,221,211,.12);display:flex;align-items:center;justify-content:center;color:#a9ddd3;font-size:11px;font-weight:400;flex-shrink:0}
+.ticker-pair{font-size:11px;opacity:.5;letter-spacing:.04em}
+.ticker-price{font-size:24px;font-weight:300;color:#e8e3d5;margin-bottom:4px}
+.ticker-change{font-size:13px;margin-bottom:8px}
+.ticker-change.pos{color:#a9ddd3}
+.ticker-change.neg{color:rgba(232,227,213,.4)}
+.ticker-sparkline{width:80px;height:30px}
+
+/* ─── SCALE SIMULATOR ─── */
+.scale-section{padding:80px 0;background:#010101}
+.scale-layout{display:flex;gap:40px;align-items:flex-start}
+.scale-left{flex:0 0 35%;min-width:0}
+.scale-right{flex:1;min-width:0}
+.scale-heading{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.scale-heading svg{width:24px;height:24px;color:#a9ddd3}
+.scale-heading span{font-size:22px;font-weight:300;color:#e8e3d5}
+.scale-subtitle{font-size:13px;opacity:.45;margin-bottom:32px}
+.scale-label{font-size:11px;letter-spacing:.06em;opacity:.5;margin-bottom:8px;text-transform:uppercase}
+.scale-textarea{width:100%;background:#0d0d0d;border:1px solid rgba(169,221,211,.15);color:#e8e3d5;font-size:13px;padding:12px;border-radius:4px;font-family:inherit;resize:none;height:100px}
+.scale-textarea::placeholder{opacity:.3}
+.scale-btn{width:100%;background:#a9ddd3;color:#010101;font-size:12px;letter-spacing:.1em;padding:14px;border:none;border-radius:3px;cursor:pointer;font-family:inherit;text-transform:uppercase;margin-top:16px;transition:opacity .15s}
+.scale-btn:hover{opacity:.9}
+.scale-progress{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;position:relative}
+.scale-progress::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(169,221,211,.15);z-index:0}
+.step-circle{width:28px;height:28px;border-radius:50%;border:1px solid rgba(169,221,211,.2);background:transparent;display:flex;align-items:center;justify-content:center;font-size:11px;color:rgba(169,221,211,.4);position:relative;z-index:1;transition:all .3s}
+.step-circle.active{border:1.5px solid #a9ddd3;background:rgba(169,221,211,.08);color:#a9ddd3}
+.step-circle.completed{background:rgba(169,221,211,.15);border-color:#a9ddd3;color:#a9ddd3}
+.scale-steps{display:flex;gap:10px}
+.scale-step-card{flex:1;background:#0d0d0d;border:1px solid rgba(169,221,211,.08);border-radius:6px;padding:14px 12px;transition:border-color .3s}
+.scale-step-card.active{border-color:rgba(169,221,211,.3)}
+.scale-step-title{font-size:13px;font-weight:400;color:#e8e3d5;margin-bottom:6px}
+.scale-step-desc{font-size:11px;opacity:.45;line-height:1.6}
+.step-badge{display:inline-block;font-size:10px;letter-spacing:.06em;padding:2px 8px;border-radius:2px;margin-top:8px}
+.step-badge.completed{background:rgba(169,221,211,.08);color:#a9ddd3}
+.step-badge.in-progress{background:rgba(169,221,211,.08);color:#a9ddd3;display:inline-flex;align-items:center;gap:5px}
+.step-badge.in-progress::before{content:'';width:5px;height:5px;border-radius:50%;background:#a9ddd3;animation:pulse 1.5s infinite}
+.step-badge.pending{opacity:.3;background:transparent;border:1px solid rgba(169,221,211,.1)}
+.scale-explain{border-left:2px solid #a9ddd3;padding-left:16px;margin-top:20px}
+.scale-explain-label{color:#a9ddd3;font-size:12px;letter-spacing:.04em;margin-bottom:6px}
+.scale-explain-text{font-size:13px;opacity:.6;line-height:1.6}
+
+/* ─── REX PRIVACY ─── */
+.rex-section{background:#050505;padding:80px 0;border-top:1px solid rgba(169,221,211,.06)}
+.rex-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px}
+.rex-title{display:flex;align-items:center;gap:10px}
+.rex-title svg{width:24px;height:24px;color:#a9ddd3}
+.rex-title span{font-size:22px;font-weight:300;color:#e8e3d5}
+.rex-cta{border:1px solid rgba(169,221,211,.3);color:#a9ddd3;background:transparent;font-size:11px;letter-spacing:.06em;padding:10px 20px;cursor:pointer;font-family:inherit;transition:background .15s;display:flex;align-items:center;gap:6px}
+.rex-cta:hover{background:rgba(169,221,211,.08)}
+.rex-cards{display:flex;gap:12px;align-items:stretch;position:relative}
+.rex-card{flex:1;background:#0d0d0d;border:1px solid rgba(169,221,211,.08);border-radius:6px;padding:20px 16px;transition:all .2s;position:relative}
+.rex-card:hover{border-color:rgba(169,221,211,.2);transform:translateY(-2px)}
+.rex-number{display:inline-block;font-size:10px;color:#a9ddd3;border:1px solid rgba(169,221,211,.2);padding:2px 6px;border-radius:2px;margin-bottom:12px}
+.rex-card-title{font-size:14px;font-weight:400;color:#e8e3d5;margin-bottom:6px}
+.rex-card-desc{font-size:12px;opacity:.4;line-height:1.6}
+.rex-arrow{display:flex;align-items:center;color:rgba(169,221,211,.2);font-size:16px;padding:0 2px;flex-shrink:0}
+
+/* ─── WHY RIALO ─── */
+.why-section{padding:80px 0;background:#010101}
+.why-title{font-size:32px;font-weight:200;text-align:center;margin-bottom:48px;color:#e8e3d5}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.why-card{background:#0d0d0d;border:1px solid rgba(169,221,211,.07);border-radius:6px;padding:24px;transition:all .2s}
+.why-card:hover{transform:translateY(-3px);border-color:rgba(169,221,211,.18)}
+.why-card svg{width:32px;height:32px;margin-bottom:16px}
+.why-card-title{font-size:15px;font-weight:400;color:#e8e3d5;margin-bottom:8px}
+.why-card-desc{font-size:13px;opacity:.4;line-height:1.6}
+
+/* ─── FOOTER ─── */
+.footer{background:#050505;border-top:1px solid rgba(169,221,211,.08);padding:48px 0 24px}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;align-items:start}
+.footer-brand{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.footer-brand svg{width:24px;height:24px}
+.footer-brand span{font-size:14px;font-weight:300;letter-spacing:.1em}
+.footer-tagline{font-size:13px;opacity:.4;margin-bottom:16px;line-height:1.6}
+.footer-badge{display:inline-block;border:1px solid rgba(169,221,211,.25);color:#a9ddd3;font-size:10px;letter-spacing:.1em;padding:3px 10px;border-radius:2px}
+.footer-col-title{font-size:12px;letter-spacing:.08em;opacity:.5;margin-bottom:16px;text-transform:uppercase}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:6px}
+.footer-links a{font-size:13px;opacity:.55;display:flex;align-items:center;gap:8px;line-height:2;transition:opacity .15s}
+.footer-links a:hover{opacity:1}
+.footer-links svg{width:14px;height:14px;opacity:.6}
+.footer-right{text-align:right}
+.footer-right a{color:#a9ddd3;font-size:14px;transition:opacity .15s}
+.footer-right a:hover{opacity:.8}
+.footer-right p{opacity:.4;font-size:13px;margin-top:4px}
+.footer-bottom{border-top:1px solid rgba(169,221,211,.05);margin-top:32px;padding-top:16px;text-align:center;font-size:11px;opacity:.2}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .mobile-toggle{display:block}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:56px;left:0;right:0;background:rgba(1,1,1,.98);padding:16px 24px;gap:16px;border-bottom:1px solid rgba(169,221,211,.08)}
+  .hero .container{flex-direction:column;text-align:center}
+  .hero h1{font-size:40px}
+  .hero-sub{margin-left:auto;margin-right:auto}
+  .hero-buttons{justify-content:center}
+  .hero-powered{justify-content:center}
+  .hero-globe{flex:none;width:260px;margin-top:24px}
+  .ticker-cards{grid-template-columns:repeat(2,1fr)}
+  .scale-layout{flex-direction:column}
+  .scale-left{flex:none;width:100%}
+  .scale-steps{flex-wrap:wrap}
+  .scale-step-card{flex:1 1 45%;min-width:140px}
+  .rex-cards{flex-wrap:wrap}
+  .rex-card{flex:1 1 45%;min-width:140px}
+  .rex-arrow{display:none}
+  .why-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:32px;text-align:center}
+  .footer-right{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<nav class="navbar">
+  <div class="container">
+    <a href="#" class="nav-brand">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M8 4h10l-4 12h8L10 28l3-12H8l0 0z" stroke="#a9ddd3" stroke-width="1.5" fill="none"/><rect x="2" y="2" width="28" height="28" rx="4" stroke="#a9ddd3" stroke-width="1" fill="none" opacity=".3"/></svg>
+      <span>RIALO</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#">HOME</a></li>
+      <li><a href="#ticker">LIVE DATA</a></li>
+      <li><a href="#scale">SCALE</a></li>
+      <li><a href="#rex">REX</a></li>
+      <li><a href="#">DOCS</a></li>
+      <li><a href="#why">ABOUT</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('scale').scrollIntoView({behavior:'smooth'})">TRY SCALE SIMULATOR</button>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><line x1="2" y1="5" x2="18" y2="5" stroke="#a9ddd3" stroke-width="1.2"/><line x1="2" y1="10" x2="18" y2="10" stroke="#a9ddd3" stroke-width="1.2"/><line x1="2" y1="15" x2="18" y2="15" stroke="#a9ddd3" stroke-width="1.2"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-text">
+      <div class="hero-badge">PRIVATE DEVNET LIVE</div>
+      <h1>The Real-World<br>Blockchain. <span class="accent">Live.</span></h1>
+      <p class="hero-sub">Rialo is the first real-world blockchain with native automation, confidential compute, and live data.</p>
+      <p class="hero-tagline">No Oracles. No Middleware. Just Rialo.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="document.getElementById('ticker').scrollIntoView({behavior:'smooth'})">SEE LIVE DATA</button>
+        <button class="btn-secondary" onclick="document.getElementById('scale').scrollIntoView({behavior:'smooth'})">TRY SCALE SIMULATOR</button>
+      </div>
+      <div class="hero-powered">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" stroke="#a9ddd3" stroke-width="1" fill="none"/><path d="M9 12l2 2 4-4" stroke="#a9ddd3" stroke-width="1" fill="none"/></svg>
+        Powered by Rialo — No Oracle
+      </div>
+    </div>
+    <div class="hero-globe" id="globeContainer">
+      <svg id="globeSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ LIVE TICKER ═══════ -->
+<section class="ticker-section" id="ticker">
+  <div class="container">
+    <div class="ticker-header">
+      <span class="ticker-title">RIALO 1337 LIVE TICKER</span>
+      <span class="ticker-status"><span class="ticker-dot"></span> Updating every 5s</span>
+      <span class="ticker-source">Source: 1337.rialo.io</span>
+    </div>
+    <div class="ticker-scroll-wrap">
+      <div class="ticker-scroll" id="tickerScroll"></div>
+    </div>
+    <div class="ticker-cards" id="tickerCards"></div>
+  </div>
+</section>
+
+<!-- ═══════ SCALE SIMULATOR ═══════ -->
+<section class="scale-section" id="scale">
+  <div class="container">
+    <div class="scale-layout">
+      <div class="scale-left">
+        <div class="scale-heading">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#a9ddd3" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>
+          <span>SCALE Agent Simulator</span>
+        </div>
+        <p class="scale-subtitle">See how on-chain agents get work done.</p>
+        <label class="scale-label">Enter your task</label>
+        <textarea class="scale-textarea" id="scaleInput" placeholder="Describe your task...">Generate a logo for my crypto project</textarea>
+        <button class="scale-btn" id="scaleBtn" onclick="startSimulation()">START SIMULATION &#9654;</button>
+      </div>
+      <div class="scale-right">
+        <div class="scale-progress" id="scaleProgress"></div>
+        <div class="scale-steps" id="scaleSteps"></div>
+        <div class="scale-explain" id="scaleExplain">
+          <div class="scale-explain-label">What just happened?</div>
+          <div class="scale-explain-text" id="scaleExplainText">Click "Start Simulation" to see how SCALE agents process tasks on-chain.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ REX PRIVACY ═══════ -->
+<section class="rex-section" id="rex">
+  <div class="container">
+    <div class="rex-header">
+      <div class="rex-title">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" stroke="#a9ddd3" stroke-width="1.5" fill="none"/></svg>
+        <span>REX Privacy Explainer</span>
+      </div>
+      <button class="rex-cta" onclick="startRexFlow()">START INTERACTIVE FLOW <span>&rarr;</span></button>
+    </div>
+    <div class="rex-cards" id="rexCards"></div>
+  </div>
+</section>
+
+<!-- ═══════ WHY RIALO ═══════ -->
+<section class="why-section" id="why">
+  <div class="container">
+    <h2 class="why-title">Why Rialo</h2>
+    <div class="why-grid" id="whyGrid"></div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M8 4h10l-4 12h8L10 28l3-12H8l0 0z" stroke="#a9ddd3" stroke-width="1.5" fill="none"/><rect x="2" y="2" width="28" height="28" rx="4" stroke="#a9ddd3" stroke-width="1" fill="none" opacity=".3"/></svg>
+          <span>RIALO</span>
+        </div>
+        <p class="footer-tagline">The real-world blockchain<br>for real-world data.</p>
+        <span class="footer-badge">#RialoBD</span>
+      </div>
+      <div>
+        <div class="footer-col-title">Community</div>
+        <ul class="footer-links">
+          <li><a href="https://x.com/RialoHQ" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="#a9ddd3" opacity=".6"/></svg>
+            @RialoHQ
+          </a></li>
+          <li><a href="https://discord.gg/RialoProtocol" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z" fill="#a9ddd3" opacity=".6"/></svg>
+            Discord
+          </a></li>
+          <li><a href="https://rialo.io" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#a9ddd3" stroke-width="1" opacity=".6"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z" stroke="#a9ddd3" stroke-width="1" opacity=".6"/></svg>
+            Website (rialo.io)
+          </a></li>
+        </ul>
+      </div>
+      <div class="footer-right">
+        <a href="https://x.com/Rukon_Kholifa" target="_blank" rel="noopener">Built by @Rukon_Kholifa</a>
+        <p>for Rialo community</p>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2024 Rialo. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+/* ═══════ GLOBE ═══════ */
+(function(){
+  const svg=document.getElementById('globeSvg');
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('id','globeDots');
+  svg.appendChild(g);
+  const cx=200,cy=200,R=170;
+  for(let lat=-80;lat<=80;lat+=6){
+    const theta=(lat*Math.PI)/180;
+    const r=R*Math.cos(theta);
+    const y=cy+R*Math.sin(theta);
+    const circ=2*Math.PI*r;
+    const n=Math.max(1,Math.floor(circ/10));
+    for(let i=0;i<n;i++){
+      const phi=(i/n)*2*Math.PI;
+      const x=cx+r*Math.cos(phi);
+      const dotR=Math.random()>.7?1.2:0.8;
+      const op=(.15+Math.random()*.25).toFixed(2);
+      const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx',x.toFixed(1));
+      c.setAttribute('cy',y.toFixed(1));
+      c.setAttribute('r',dotR);
+      c.setAttribute('fill','#a9ddd3');
+      c.setAttribute('opacity',op);
+      g.appendChild(c);
+    }
+  }
+  g.style.transformOrigin='200px 200px';
+  g.style.animation='globeRotate 60s linear infinite';
+})();
+
+/* ═══════ TICKER DATA ═══════ */
+const tickers=[
+  {sym:'BTC',pair:'BTC/USD',price:68342.21,change:0.42,letter:'B',history:[]},
+  {sym:'ETH',pair:'ETH/USD',price:3721.19,change:0.31,letter:'E',history:[]},
+  {sym:'RLO',pair:'RIALO/USD',price:1.243,change:0.58,letter:'R',history:[]},
+  {sym:'SOL',pair:'SOL/USD',price:169.34,change:-0.23,letter:'S',history:[]},
+  {sym:'XRP',pair:'XRP/USD',price:0.6123,change:0.16,letter:'X',history:[]},
+  {sym:'DOGE',pair:'DOGE/USD',price:0.1287,change:-0.31,letter:'D',history:[]}
+];
+tickers.forEach(t=>{for(let i=0;i<20;i++)t.history.push(t.price*(1+(Math.random()-.5)*.01))});
+
+function formatPrice(p){
+  if(p>=1000)return p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  if(p>=1)return p.toFixed(3);
+  return p.toFixed(4);
+}
+
+function sparklinePath(data,w,h){
+  if(!data.length)return'';
+  const min=Math.min(...data),max=Math.max(...data);
+  const range=max-min||1;
+  const pts=data.map((v,i)=>{
+    const x=(i/(data.length-1))*w;
+    const y=h-(((v-min)/range)*h);
+    return`${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+  return'M'+pts.join('L');
+}
+
+function renderTickerCards(){
+  const wrap=document.getElementById('tickerCards');
+  wrap.innerHTML='';
+  tickers.forEach(t=>{
+    const pos=t.change>=0;
+    const card=document.createElement('div');
+    card.className='ticker-card';
+    card.innerHTML=`
+      <div class="ticker-card-head">
+        <div class="ticker-coin-circle">${t.letter}</div>
+        <span class="ticker-pair">${t.pair}</span>
+      </div>
+      <div class="ticker-price">${formatPrice(t.price)}</div>
+      <div class="ticker-change ${pos?'pos':'neg'}">${pos?'+':''}${t.change.toFixed(2)}%</div>
+      <svg class="ticker-sparkline" viewBox="0 0 80 30" preserveAspectRatio="none">
+        <path d="${sparklinePath(t.history,80,30)}" fill="none" stroke="${pos?'#a9ddd3':'rgba(232,227,213,0.3)'}" stroke-width="1"/>
+      </svg>`;
+    wrap.appendChild(card);
+  });
+}
+
+function renderTickerScroll(){
+  const wrap=document.getElementById('tickerScroll');
+  let html='';
+  const items=[...tickers,...tickers];
+  items.forEach(t=>{
+    const pos=t.change>=0;
+    html+=`<span class="ticker-scroll-item">
+      <span class="pair">${t.pair}</span>
+      <span class="price">${formatPrice(t.price)}</span>
+      <span class="${pos?'pos':'neg'}">${pos?'+':''}${t.change.toFixed(2)}%</span>
+    </span>`;
+  });
+  wrap.innerHTML=html;
+}
+
+function updateTickers(){
+  tickers.forEach(t=>{
+    const delta=(Math.random()-.5)*0.016;
+    t.price*=(1+delta);
+    t.change=delta*100;
+    t.history.push(t.price);
+    if(t.history.length>20)t.history.shift();
+  });
+  renderTickerCards();
+  renderTickerScroll();
+}
+
+renderTickerCards();
+renderTickerScroll();
+setInterval(updateTickers,5000);
+
+/* ═══════ SCALE SIMULATOR ═══════ */
+const scaleData=[
+  {title:'Task Created',desc:'Your task is recorded on-chain and made available to agents.',explain:'Your task was successfully created on-chain and is now visible to eligible agents in the network.'},
+  {title:'Agent Accepted',desc:'An agent accepts the task and locks stake.',explain:'An agent has accepted your task and locked 25 RLO as stake, ensuring commitment to quality delivery.'},
+  {title:'Work Delivered',desc:'The agent delivers the work on-chain for review.',explain:'The agent has completed the work and submitted the deliverable on-chain for verification.'},
+  {title:'Judge Verifying',desc:'A decentralized judge verifies the work quality.',explain:'A decentralized judge node is now cryptographically verifying the quality of the delivered work.'},
+  {title:'Payment Released',desc:'Payment is released to the agent on-chain.',explain:'Payment of 50 RLO released to agent. The task is complete and recorded immutably on-chain.'}
+];
+let simRunning=false;
+
+function renderScaleSteps(){
+  const prog=document.getElementById('scaleProgress');
+  const steps=document.getElementById('scaleSteps');
+  prog.innerHTML='';steps.innerHTML='';
+  scaleData.forEach((_,i)=>{
+    const c=document.createElement('div');
+    c.className='step-circle';
+    c.id='stepCircle'+i;
+    c.textContent=i+1;
+    prog.appendChild(c);
+  });
+  scaleData.forEach((s,i)=>{
+    const card=document.createElement('div');
+    card.className='scale-step-card';
+    card.id='stepCard'+i;
+    card.innerHTML=`
+      <div class="scale-step-title">${s.title}</div>
+      <div class="scale-step-desc">${s.desc}</div>
+      <span class="step-badge pending" id="stepBadge${i}">Pending</span>`;
+    steps.appendChild(card);
+  });
+}
+renderScaleSteps();
+
+function setStepStatus(i,status){
+  const circle=document.getElementById('stepCircle'+i);
+  const card=document.getElementById('stepCard'+i);
+  const badge=document.getElementById('stepBadge'+i);
+  circle.className='step-circle';
+  card.className='scale-step-card';
+  if(status==='active'){
+    circle.classList.add('active');
+    card.classList.add('active');
+    badge.className='step-badge in-progress';
+    badge.innerHTML='In Progress';
+  }else if(status==='completed'){
+    circle.classList.add('completed');
+    circle.innerHTML='&#10003;';
+    badge.className='step-badge completed';
+    badge.textContent='Completed';
+  }else{
+    badge.className='step-badge pending';
+    badge.textContent='Pending';
+  }
+}
+
+function startSimulation(){
+  if(simRunning)return;
+  simRunning=true;
+  const btn=document.getElementById('scaleBtn');
+  btn.textContent='SIMULATING...';
+  btn.style.opacity='.7';
+  renderScaleSteps();
+  const explain=document.getElementById('scaleExplainText');
+
+  const timings=[
+    {step:0,activeAt:0,completeAt:500},
+    {step:1,activeAt:2000,completeAt:3000},
+    {step:2,activeAt:4000,completeAt:5000},
+    {step:3,activeAt:6000,completeAt:8000},
+    {step:4,activeAt:9000,completeAt:10000}
+  ];
+
+  timings.forEach(t=>{
+    setTimeout(()=>{
+      setStepStatus(t.step,'active');
+      explain.textContent=scaleData[t.step].explain;
+    },t.activeAt);
+    setTimeout(()=>{
+      setStepStatus(t.step,'completed');
+    },t.completeAt);
+  });
+
+  setTimeout(()=>{
+    explain.style.color='#a9ddd3';
+    explain.textContent='\u2713 Payment of 50 RLO released to agent';
+    btn.textContent='RUN AGAIN \u25B6';
+    btn.style.opacity='1';
+    simRunning=false;
+  },10500);
+}
+
+/* ═══════ REX CARDS ═══════ */
+const rexData=[
+  {num:'01',title:'Program',desc:'Define rules and privacy constraints.'},
+  {num:'02',title:'Govern',desc:'Set permissions and access controls.'},
+  {num:'03',title:'Execute',desc:'Run computations in confidential environments.'},
+  {num:'04',title:'Verify',desc:'Cryptographically verify results on-chain.'},
+  {num:'05',title:'Use',desc:'Use verified data with confidence.'}
+];
+(function(){
+  const wrap=document.getElementById('rexCards');
+  rexData.forEach((r,i)=>{
+    if(i>0){
+      const arrow=document.createElement('div');
+      arrow.className='rex-arrow';
+      arrow.innerHTML='<svg width="20" height="12" viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="rgba(169,221,211,0.2)" stroke-width="1" stroke-dasharray="3 2"/><path d="M14 2l4 4-4 4" stroke="rgba(169,221,211,0.2)" stroke-width="1" fill="none"/></svg>';
+      wrap.appendChild(arrow);
+    }
+    const card=document.createElement('div');
+    card.className='rex-card';
+    card.id='rexCard'+i;
+    card.innerHTML=`<div class="rex-number">${r.num}</div><div class="rex-card-title">${r.title}</div><div class="rex-card-desc">${r.desc}</div>`;
+    wrap.appendChild(card);
+  });
+})();
+
+let rexFlowRunning=false;
+function startRexFlow(){
+  if(rexFlowRunning)return;
+  rexFlowRunning=true;
+  rexData.forEach((_,i)=>{
+    const card=document.getElementById('rexCard'+i);
+    card.style.borderColor='rgba(169,221,211,0.08)';
+    card.style.background='#0d0d0d';
+  });
+  rexData.forEach((_,i)=>{
+    setTimeout(()=>{
+      const card=document.getElementById('rexCard'+i);
+      card.style.borderColor='rgba(169,221,211,0.35)';
+      card.style.background='rgba(169,221,211,0.03)';
+    },i*800);
+    if(i>0){
+      setTimeout(()=>{
+        const prev=document.getElementById('rexCard'+(i-1));
+        prev.style.borderColor='rgba(169,221,211,0.15)';
+        prev.style.background='#0d0d0d';
+      },i*800);
+    }
+  });
+  setTimeout(()=>{
+    const last=document.getElementById('rexCard4');
+    last.style.borderColor='rgba(169,221,211,0.15)';
+    last.style.background='#0d0d0d';
+    rexFlowRunning=false;
+  },5*800);
+}
+
+/* ═══════ WHY RIALO ═══════ */
+const whyData=[
+  {title:'No Oracle',desc:'Live data from 1337.rialo.io on-chain, natively.',icon:'<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#a9ddd3" stroke-width="1.5"/><line x1="10" y1="10" x2="22" y2="22" stroke="#a9ddd3" stroke-width="1.5"/></svg>'},
+  {title:'Native Automation',desc:'SCALE agents execute and settle work on-chain.',icon:'<svg viewBox="0 0 32 32" fill="none"><path d="M18 4L8 18h8l-2 10 10-14h-8l2-10z" stroke="#a9ddd3" stroke-width="1.5" stroke-linejoin="round"/></svg>'},
+  {title:'Confidential Compute',desc:'REX ensures privacy at every layer of execution.',icon:'<svg viewBox="0 0 32 32" fill="none"><rect x="8" y="14" width="16" height="12" rx="2" stroke="#a9ddd3" stroke-width="1.5"/><path d="M12 14v-4a4 4 0 0 1 8 0v4" stroke="#a9ddd3" stroke-width="1.5"/></svg>'},
+  {title:'<100ms Latency',desc:'Built for real-time applications and high-frequency demands.',icon:'<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="18" r="10" stroke="#a9ddd3" stroke-width="1.5"/><path d="M16 12v6l4 2" stroke="#a9ddd3" stroke-width="1.5" stroke-linecap="round"/><path d="M12 4h8" stroke="#a9ddd3" stroke-width="1.5" stroke-linecap="round"/></svg>'},
+  {title:'100k+ Tickers/sec',desc:'Massive throughput for real-world data at scale.',icon:'<svg viewBox="0 0 32 32" fill="none"><rect x="4" y="18" width="5" height="8" rx="1" stroke="#a9ddd3" stroke-width="1.5"/><rect x="13.5" y="12" width="5" height="14" rx="1" stroke="#a9ddd3" stroke-width="1.5"/><rect x="23" y="6" width="5" height="20" rx="1" stroke="#a9ddd3" stroke-width="1.5"/></svg>'},
+  {title:'Zero Middleware',desc:'No bridges. No oracles. No middleware. Just Rialo.',icon:'<svg viewBox="0 0 32 32" fill="none"><rect x="6" y="6" width="20" height="6" rx="1.5" stroke="#a9ddd3" stroke-width="1.5"/><rect x="6" y="14" width="20" height="6" rx="1.5" stroke="#a9ddd3" stroke-width="1.5"/><rect x="6" y="22" width="20" height="6" rx="1.5" stroke="#a9ddd3" stroke-width="1.5"/></svg>'}
+];
+(function(){
+  const grid=document.getElementById('whyGrid');
+  whyData.forEach(w=>{
+    const card=document.createElement('div');
+    card.className='why-card';
+    card.innerHTML=`${w.icon}<div class="why-card-title">${w.title}</div><div class="why-card-desc">${w.desc}</div>`;
+    grid.appendChild(card);
+  });
+})();
+
+/* ═══════ MOBILE NAV ═══════ */
+document.getElementById('mobileToggle').addEventListener('click',function(){
+  document.getElementById('navLinks').classList.toggle('open');
+});
+</script>
+</body>
+</html>
